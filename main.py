@@ -2,7 +2,7 @@ import json,os,urllib.request as u
 A=[0,0,2,4,7,11,16,0];M=[];K=[]
 for s in range(32):
  r=s>>2;f=(s&3)*2+(r&1);M.append(A[r]+(3 if 2<=r<=5 and 2<=f<=5 else 0)-(f in(0,7))+(r==0 and(8 if f in(2,6) else 4 if f==4 else 0)));K.append(3*(min(f,7-f)+min(r,7-r))-6)
-C=[15<<28,15];Z={};Y={};H={};N=[0];F=[0];B=16000;V=100001
+C=[15<<28,15];TT={};Y={};HH={};N=[0];F=[0];B=16000;V=100001
 def _b(s,d,m):
  r=s>>2;f=(s&3)*2+(r&1);r+=(1 if d<2 else-1)*m;f+=(-1 if d%2==0 else 1)*m;return r*4+(f>>1)if 0<=r<8 and 0<=f<8 else-1
 D=tuple(_b(s,d,1)for s in range(32)for d in range(4));Q=tuple(_b(s,d,2)for s in range(32)for d in range(4))
@@ -55,7 +55,7 @@ def S(b,w,k,s,q,d,a,be,p):
  v=G(b,w,k,s)
  if not v:return-100000+p
  if d<=0 and not v[0]>>10:return E(b,w,k,s)
- z=b|w<<32|k<<64|s<<96|q<<97;e=Z.get(z);t=-1
+ z=b|w<<32|k<<64|s<<96|q<<97;e=TT.get(z);t=-1
  if e:
   if e[0]>=d:
    r=e[2]
@@ -77,7 +77,7 @@ def S(b,w,k,s,q,d,a,be,p):
    f=m&31;g=m>>5&31
    if Y.get((p,0))==m:x=3000001
    elif Y.get((p,1))==m:x=3000000
-   else:x=H.get((s,f,g),0)
+   else:x=HH.get((s,f,g),0)
   o.append((-x,m))
  o.sort();A=a;bs=-V;bm=o[0][1]
  for _,m in o:
@@ -90,12 +90,12 @@ def S(b,w,k,s,q,d,a,be,p):
     if not m>>10&0xFFFFFFFF:
      f=m&31;g=m>>5&31
      if Y.get((p,0))!=m:Y[(p,1)]=Y.get((p,0),-1);Y[(p,0)]=m
-     H[(s,f,g)]=H.get((s,f,g),0)+d*d
+     HH[(s,f,g)]=HH.get((s,f,g),0)+d*d
     break
  r=bs
  if r>99900:r+=p
  elif r<-99900:r-=p
- Z[z]=(d,3 if bs<=a else 2 if bs>=be else 1,r,bm)
+ TT[z]=(d,3 if bs<=a else 2 if bs>=be else 1,r,bm)
  return bs
 def R(b,w,k,s,q,v):
  if len(v)==1:return v[0]
